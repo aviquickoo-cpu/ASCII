@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCII EYE — Living Portrait</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Cinematic Tap-to-Start Overlay (unblocks browser audio autoplay) -->
+  <div id="introOverlay" class="intro-overlay">
+    <div class="intro-card">
+      <div class="intro-eyebrow">ASCII // EYE</div>
+      <h1 class="intro-title">Some eyes hold an entire universe.</h1>
+      <p class="intro-sub">Tap anywhere to reveal &amp; play background music</p>
+      <button id="enterBtn" class="btn primary intro-btn">Enter &amp; Play</button>
+      <button id="enterMutedBtn" class="btn intro-muted-btn">Enter without sound</button>
+    </div>
+  </div>
+
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="scanlines" id="scanlines" aria-hidden="true"></div>
+
+  <!-- Hidden YouTube Player for background song (Shorts ID: EsipM7y36bk) -->
+  <div id="ytPlayerWrap" class="yt-hidden" aria-hidden="true">
+    <div id="ytPlayer"></div>
+  </div>
+  <audio id="localAudio" loop crossorigin="anonymous"></audio>
+
+  <!-- Top-left Music Pill -->
+  <div id="musicPill" class="music-pill">
+    <button id="playPauseBtn" class="icon-btn" title="Play / Pause Music (M)">▶</button>
+    <div class="eq-bars" id="eqBars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <span id="trackLabel" class="track-label">Bg Song</span>
+    <input id="volumeRange" class="volume-slider" type="range" min="0" max="100" value="65" title="Volume" />
+    <label class="mp3-chip" title="Load a local .mp3 file">
+      MP3
+      <input id="mp3Input" type="file" accept="audio/mp3,audio/*" hidden />
+    </label>
+  </div>
+
+  <!-- Top-right Controls Pill -->
+  <button id="toggleUiBtn" class="ui-pill" title="Toggle Controls (H)">
+    <span class="dot"></span>
+    <span id="toggleUiLabel">Controls</span>
+  </button>
+
+  <main class="stage">
+    <div class="ascii-frame" id="asciiFrame">
+      <canvas id="asciiCanvas"></canvas>
+    </div>
+
+    <div class="quote-block">
+      <p id="typewriterText" class="quote-text"></p>
+      <span class="cursor" aria-hidden="true">|</span>
+    </div>
+  </main>
+
+  <aside id="controlDock" class="control-dock" aria-label="ASCII Controls">
+    <div class="dock-row">
+      <div class="control-group">
+        <span class="label">Focus</span>
+        <div class="segmented" id="focusToggle">
+          <button data-focus="eyes" class="active">Eyes</button>
+          <button data-focus="portrait">Portrait</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="label">Palette</span>
+        <select id="paletteSelect">
+          <option value="amber" selected>Warm Amber</option>
+          <option value="rose">Rose Crimson</option>
+          <option value="truecolor">True Color</option>
+          <option value="emerald">Cyber Emerald</option>
+          <option value="mono">Silver Mono</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <span class="label">Charset</span>
+        <select id="charsetSelect">
+          <option value="detailed" selected>Detailed</option>
+          <option value="classic">Minimal</option>
+          <option value="binary">Binary 01</option>
+          <option value="iloveyou">i love you</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="dock-row sliders">
+      <label class="slider-item">
+        <span>Density <b id="densityVal">140</b></span>
+        <input id="densityRange" type="range" min="60" max="200" value="140" />
+      </label>
+
+      <label class="slider-item">
+        <span>Contrast <b id="contrastVal">1.30</b></span>
+        <input id="contrastRange" type="range" min="0.7" max="2.2" step="0.05" value="1.30" />
+      </label>
+
+      <label class="slider-item">
+        <span>Glow <b id="glowVal">12</b></span>
+        <input id="glowRange" type="range" min="0" max="24" step="1" value="12" />
+      </label>
+    </div>
+
+    <div class="dock-row actions">
+      <label class="btn upload-btn">
+        Upload Photo
+        <input id="fileInput" type="file" accept="image/*" hidden />
+      </label>
+      <button id="replayRevealBtn" class="btn">Replay Reveal</button>
+      <button id="nextQuoteBtn" class="btn">Next Quote</button>
+      <button id="copyAsciiBtn" class="btn">Copy ASCII</button>
+      <button id="savePngBtn" class="btn primary">Save PNG</button>
+    </div>
+  </aside>
+
+  <script src="image-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
